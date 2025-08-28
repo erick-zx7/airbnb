@@ -1,0 +1,59 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.footer {
+    background-color: v.$grisClaro;
+    padding: 2rem 0 0 0;
+
+    &__grid {
+        @include m.grid(2, 0);
+        text-align: center;
+
+        @include m.tablet { 
+            @include m.grid(4, 0);
+        }
+    }
+
+    &__heading {
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    &__menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    &__enlace {
+        color: v.$gris;
+        font-size: 1.2rem;
+    }
+
+    &__barra {
+        margin-top: 2rem;
+        padding: 1rem 0;
+        border-top: 1px solid #bcbcbc;
+    }
+
+    &__nav {
+        @include m.grid(2, 2rem);
+        text-align: center;
+
+        @include m.tablet { 
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 2rem;
+        }
+    }
+
+    &__enlace--barra {
+        &::before {
+            content: '-';
+            margin-right: .5rem;
+            font-weight: 700;
+        }
+    }
+}
